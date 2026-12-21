@@ -1,0 +1,6 @@
+{
+  "name": "Babygirl 2026",
+  "description": "Three years, one year, all of it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
