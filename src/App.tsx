@@ -15,10 +15,11 @@ import { Slide05Anyway } from './slides/Slide05Anyway';
 import { Slide06Us } from './slides/Slide06Us';
 import { Slide07Letter } from './slides/Slide07Letter';
 import { Slide08End } from './slides/Slide08End';
+import { Slide09Finale } from './slides/Slide09Finale';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TOTAL_SLIDES = 8;
+const TOTAL_SLIDES = 9;
 
 export function App() {
   const [scrollEl, setScrollEl] = useState<HTMLElement | null>(null);
@@ -131,7 +132,8 @@ export function App() {
             <Slide05Anyway />
             <Slide06Us />
             <Slide07Letter />
-            <Slide08End onRestart={handleRestart} />
+            <Slide08End />
+            <Slide09Finale onRestart={handleRestart} />
           </main>
         </div>
       </div>

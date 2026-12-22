@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ChevronDown, Sparkles as SparkleIcon } from 'lucide-react';
+import { ChevronDown, Heart } from 'lucide-react';
 import { content } from '../content';
 import { SlideShell } from '../components/SlideShell';
-import { Sparkles } from '../components/Sparkles';
+import { FloatingHearts } from '../components/FloatingHearts';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface Slide01HeroProps {
@@ -52,7 +52,7 @@ export function Slide01Hero({ onStart, hasScrolled }: Slide01HeroProps) {
       titleId="slide-1-title"
       className="bg-cream"
     >
-      <Sparkles count={14} opacityClass="opacity-40" />
+      <FloatingHearts count={14} opacityClass="opacity-40" />
 
       <div
         ref={containerRef}
@@ -92,7 +92,7 @@ export function Slide01Hero({ onStart, hasScrolled }: Slide01HeroProps) {
             onClick={onStart}
             className="inline-flex items-center gap-2 rounded-full bg-gold text-cream px-8 py-3 font-body font-medium whitespace-nowrap shrink-0 shadow-[0_8px_30px_rgba(201,162,39,0.35)] hover:bg-gold/90 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
           >
-            <SparkleIcon className="w-4 h-4" aria-hidden="true" />
+            <Heart className="w-4 h-4" aria-hidden="true" />
             <span>{content.hero.cta}</span>
           </button>
         </div>

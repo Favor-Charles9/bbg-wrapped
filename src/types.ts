@@ -75,10 +75,10 @@ export interface Content {
     photo?: string;
     photoAlt?: string;
   };
-  end: {
+  anniversary_message: {
     headline: string;
-    sub: string;
-    signature: string;
+    message: string[];
+    closing_remarks: string[];
     secretSignature: string;
     tapHint: string;
   };

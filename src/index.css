@@ -48,7 +48,7 @@ body {
   display: none;
 }
 
-@keyframes floatSparkle {
+@keyframes floatHeart {
   0%,
   100% {
     transform: translateY(-10px) scale(0.92);
@@ -100,8 +100,8 @@ body {
   animation: marquee 30s linear infinite;
 }
 
-.animate-sparkle-float {
-  animation: floatSparkle var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
+.animate-heart-float {
+  animation: floatHeart var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
 .animate-confetti-fall {
@@ -148,7 +148,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-sparkle-float,
+  .animate-heart-float,
   .animate-confetti-fall,
   .animate-burst-out,
   .animate-bounce,

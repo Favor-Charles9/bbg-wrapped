@@ -109,15 +109,15 @@ export const content: Content = {
     emphasis: 'My inspiration. My motivation.',
   },
   us: {
-    eyebrow: 'US',
+    eyebrow: 'Highlights',
     lines: [
-      'Sweetie. Babyboo. Darling. Babygirl.',
-      'Chips and yoghurt — the official comfort-food duo.',
-      'Purple, blue, white — your colors, tucked in here and there.',
+      'Your the highlight of the year.',
+      'Chips and yoghurt will be your portion in abundance🤣. Design unapenda hizi foods',
+      'Imagine bado sijawai kushika fav color yako🫣',
     ],
     tease: {
       quote:
-        'And yes — I love it when you dig a hole and get yourself in. Watching you climb out is my favorite show.',
+        'My favorite part ya hii mwaka imekuwa kukutease a lot🤣',
       flipFrom: 'Babygirl',
       flipTo: 'my favorite person',
     },
@@ -128,21 +128,32 @@ export const content: Content = {
     ],
   },
   letter: {
-    eyebrow: 'A LETTER',
+    eyebrow: 'CELEBRATING MY BABYGIRL',
     stanzas: [
       "It's been a tough year, full of so much hurt. I have watched from a distance. My heart crying out to you. Wanting to comfort you. To carry you. To reassure you that everything will be fine.",
-      'But all that is bad never stays. You are the bubbliest, and most outgoing person I know. I love how you bounce back from every situation. You are my inspiration. You are my motivation. You may not see it, but you are the best.',
+      'The waters on a waterfall never stop falling, just like you kept going. You are the strongest girl I know. I love how you bounce back from every situation. You are my inspiration. You are my motivation. You may not see it, but you are the best.',
       "I wish you more years of happiness and joy. And I'm glad that I will spend my life seeing you smile more and more. So cheers to you, my favorite person. You are the real mvp of this year.",
     ],
     signature: '— made with love, 21 Dec 2026',
     photo: '/images/letter.jpg',
     photoAlt: 'Placeholder: portrait photo for the letter',
   },
-  end: {
-    headline: "Here's to 2027, babygirl.",
-    sub: 'the real MVP of this year — and every year after.',
-    signature: 'made with love · 21 Dec 2026',
-    secretSignature: 'made with love, 21 Dec 2026 — and a little code.',
+  anniversary_message: {
+    headline: "Here's to us, and to this coming year.",
+    message: [
+      "It has been quite the journey we are on.",
+      " The constant ups and downs that we have been through were not easy. Especially because we have been apart for so long. But we made it through it all. ",
+      "From arguments to reconciliations. ",
+      "Laughs and cries. ",
+      "Even when our love faltered, we always held on to each other. ",
+      "I wish that this coming year will be filled with more love, laughter and happiness. And that we will finally get to establish our home. Where we can support each other and grow together.",
+    ], 
+    closing_remarks: [
+      "I love you babygirl and I wish to continue loving you for as long as I'm alive.",
+      "With all my love,",
+      "Happy anniversary."
+    ],
+    secretSignature: 'made with love',
     tapHint: 'tap the heart',
   },
   audio: {

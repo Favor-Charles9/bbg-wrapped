@@ -3,6 +3,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface HeartConfettiProps {
   burstId: number;
+  /** Number of confetti objects released on each burst. */
+  count?: number;
 }
 
 const COLORS = [
@@ -26,27 +28,27 @@ interface Particle {
   isHeart: boolean;
 }
 
-export function HeartConfetti({ burstId }: HeartConfettiProps) {
+export function HeartConfetti({ burstId, count = 100 }: HeartConfettiProps) {
   const reducedMotion = useReducedMotion();
 
   const particles = useMemo<Particle[]>(() => {
     if (burstId === 0 || reducedMotion) return [];
-    return Array.from({ length: 40 }, (_, i) => {
+    return Array.from({ length: count }, (_, i) => {
       const seed = (i * 37 + burstId * 13) % 100;
-      const spreadX = ((i % 2 === 0 ? 1 : -1) * (10 + (seed % 35))).toFixed(0);
+      const spreadX = ((i % 2 === 0 ? 1 : -1) * (10 + (seed % 55))).toFixed(0);
       return {
-        left: `${(i * 2.5 + (seed % 8)) % 96 + 2}%`,
-        startY: `${52 + (seed % 14)}vh`,
+        left: `${(i * 1 + (seed % 12)) % 96 + 2}%`,
+        startY: `${50 + (seed % 20)}vh`,
         txMid: `${Number(spreadX) * 0.5}px`,
         txEnd: `${spreadX}px`,
-        size: 7 + (seed % 8),
+        size: 6 + (seed % 10),
         color: COLORS[i % COLORS.length],
-        dur: `${(1.6 + (seed % 6) * 0.1).toFixed(2)}s`,
-        delay: `${((seed % 8) * 0.03).toFixed(2)}s`,
+        dur: `${(2.5 + (seed % 10) * 0.35).toFixed(2)}s`,
+        delay: `${((seed % 12) * 0.04).toFixed(2)}s`,
         isHeart: i % 3 !== 0,
       };
     });
-  }, [burstId, reducedMotion]);
+  }, [burstId, count, reducedMotion]);
 
   if (burstId === 0 || reducedMotion) return null;
 
