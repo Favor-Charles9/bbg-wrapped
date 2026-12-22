@@ -17,11 +17,6 @@ export interface UpCard {
   alt?: string;
 }
 
-export interface CandidImage {
-  src: string;
-  alt: string;
-}
-
 export interface Content {
   meta: {
     title: string;
@@ -66,7 +61,6 @@ export interface Content {
       flipTo: string;
     };
     colors: string[];
-    images: CandidImage[];
   };
   letter: {
     eyebrow: string;
@@ -75,10 +69,10 @@ export interface Content {
     photo?: string;
     photoAlt?: string;
   };
-  end: {
+  anniversary_message: {
     headline: string;
-    sub: string;
-    signature: string;
+    message: string[];
+    closing_remarks: string[];
     secretSignature: string;
     tapHint: string;
   };

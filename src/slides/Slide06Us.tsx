@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { content } from '../content';
+import { PolygonalBackground } from '../components/PolygonalBackground';
 import { SlideShell } from '../components/SlideShell';
-import { SmartImage } from '../components/SmartImage';
 import { useReveal } from '../hooks/useReveal';
 
 export function Slide06Us() {
@@ -58,12 +58,30 @@ export function Slide06Us() {
       id="slide-6"
       titleId="slide-6-title"
       className="bg-cream-deep"
+      overlay={
+        <PolygonalBackground
+          photos={{
+            p1: '/images/us-p1.jpg',
+            p2: '/images/us-2.jpg',
+            p3: '/images/us-p3.jpg',
+            p4: '/images/us-p4.jpg',
+            p5: '/images/us-p5.jpg',
+            p6: '/images/us-p6.jpg',
+            p7: '/images/us-p7.jpg',
+            p8: '/images/us-p8.jpg',
+            p9: '/images/us-p9.jpg',
+            p10: '/images/us-p10.jpg',
+            p11: '/images/us-p11.jpg',
+            p12: '/images/us-p12.jpg',
+          }}
+        />
+      }
     >
       <div ref={containerRef}>
         <p
           id="slide-6-title"
           data-reveal
-          className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft"
+          className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft bg-cream/60 px-2 py-1 rounded inline-block"
         >
           {content.us.eyebrow}
         </p>
@@ -71,21 +89,21 @@ export function Slide06Us() {
         <div className="space-y-4 mt-6">
           <p
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             {renderFirstLine(content.us.lines[0])}
           </p>
 
           <p
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             {content.us.lines[1]}
           </p>
 
           <div
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             <span
               aria-hidden="true"
@@ -105,25 +123,10 @@ export function Slide06Us() {
 
         <blockquote
           data-reveal
-          className="mt-8 border-l-2 border-gold pl-4 font-display italic text-lg leading-relaxed text-ink-soft text-pretty"
+          className="mt-8 border-l-2 border-gold pl-4 font-display italic text-lg leading-relaxed text-ink-soft bg-cream/60 p-3 rounded-r-lg text-pretty"
         >
           {content.us.tease.quote}
         </blockquote>
-
-        <div data-reveal className="grid grid-cols-2 gap-3 mt-8">
-          {content.us.images.map((img) => (
-            <div
-              key={img.src}
-              className="rounded-2xl overflow-hidden border border-gold/20 shadow-[0_4px_20px_rgba(58,46,42,0.06)]"
-            >
-              <SmartImage
-                src={img.src}
-                alt={img.alt}
-                aspect="aspect-square"
-              />
-            </div>
-          ))}
-        </div>
       </div>
     </SlideShell>
   );

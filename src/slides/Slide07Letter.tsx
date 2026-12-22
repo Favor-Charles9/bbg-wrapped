@@ -1,14 +1,53 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Heart } from 'lucide-react';
 import { content } from '../content';
 import { SlideShell } from '../components/SlideShell';
 import { useReveal } from '../hooks/useReveal';
+import { useScrollContainer } from '../context/ScrollContext';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Slide07Letter() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const drawRef = useRef<HTMLDivElement | null>(null);
+  const scrollEl = useScrollContainer();
+  const reducedMotion = useReducedMotion();
   const [showPhoto, setShowPhoto] = useState(Boolean(content.letter.photo));
 
-  useReveal(containerRef, { stagger: 0.2, duration: 0.7, start: 'top 70%' });
+  useReveal(containerRef, { stagger: 0.25, duration: 0.9, y: 10, start: 'top 75%' });
+
+  useEffect(() => {
+    const el = drawRef.current;
+    if (!el || !scrollEl) return;
+
+    if (reducedMotion) {
+      gsap.set(el, { scaleX: 1 });
+      return;
+    }
+
+    gsap.set(el, { scaleX: 0, transformOrigin: 'right center' });
+    const draw = () =>
+      gsap.to(el, { scaleX: 1, duration: 0.9, ease: 'power1.inOut' });
+
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      scroller: scrollEl,
+      start: 'top 85%',
+      once: true,
+      onEnter: draw,
+    });
+
+    if (trigger.progress > 0 || trigger.isActive) {
+      draw();
+    }
+
+    return () => {
+      trigger.kill();
+    };
+  }, [scrollEl, reducedMotion]);
 
   return (
     <SlideShell
@@ -53,12 +92,19 @@ export function Slide07Letter() {
           ))}
         </div>
 
-        <p
-          data-reveal
-          className="font-body text-sm text-ink-soft text-right mt-6"
-        >
-          {content.letter.signature}
-        </p>
+        <div className="mt-6">
+          <p
+            data-reveal
+            className="font-body text-sm text-ink-soft text-right"
+          >
+            {content.letter.signature}
+          </p>
+          <div
+            ref={drawRef}
+            aria-hidden="true"
+            className="h-px w-full max-w-[220px] ml-auto mt-2 bg-gradient-to-r from-gold/0 via-gold/60 to-gold/0"
+          />
+        </div>
       </div>
     </SlideShell>
   );

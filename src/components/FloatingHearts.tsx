@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
-import { Sparkles as SparkleIcon } from 'lucide-react';
+import { Heart as HeartIcon } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-interface SparklePoint {
+interface FloatingHeartPoint {
   left: string;
   top: string;
   size: number;
@@ -11,7 +11,7 @@ interface SparklePoint {
   isIcon: boolean;
 }
 
-const SPARKLE_POINTS: SparklePoint[] = [
+const FLOATING_HEART_POINTS: FloatingHeartPoint[] = [
   { left: '12%', top: '14%', size: 8, dur: '6.5s', delay: '0s', isIcon: true },
   { left: '82%', top: '18%', size: 6, dur: '8s', delay: '1.1s', isIcon: false },
   { left: '24%', top: '34%', size: 5, dur: '7.2s', delay: '0.6s', isIcon: false },
@@ -28,19 +28,19 @@ const SPARKLE_POINTS: SparklePoint[] = [
   { left: '78%', top: '92%', size: 9, dur: '9.2s', delay: '2.1s', isIcon: true },
 ];
 
-interface SparklesProps {
+interface FloatingHeartsProps {
   count?: number;
   opacityClass?: string;
 }
 
-export function Sparkles({
+export function FloatingHearts({
   count = 14,
   opacityClass = 'opacity-40',
-}: SparklesProps) {
+}: FloatingHeartsProps) {
   const reducedMotion = useReducedMotion();
   if (reducedMotion) return null;
 
-  const items = SPARKLE_POINTS.slice(0, count);
+  const items = FLOATING_HEART_POINTS.slice(0, count);
 
   return (
     <div
@@ -59,18 +59,20 @@ export function Sparkles({
           <span
             key={idx}
             style={style}
-            className="absolute text-gold animate-sparkle-float"
+            className="absolute text-gold animate-heart-float"
           >
             {pt.isIcon ? (
-              <SparkleIcon
+              <HeartIcon
                 style={{ width: pt.size + 4, height: pt.size + 4 }}
                 strokeWidth={1.6}
               />
             ) : (
               <span
-                style={{ width: pt.size, height: pt.size }}
-                className="block rounded-full bg-gold-light"
-              />
+                style={{ fontSize: pt.size + 4 }}
+                className="block leading-none text-gold-light"
+              >
+                {'\u2665'}
+              </span>
             )}
           </span>
         );

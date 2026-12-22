@@ -44,6 +44,7 @@ function MilestoneCard({ card }: { card: UpCard }) {
             src={card.image}
             alt={card.alt ?? card.title}
             aspect="aspect-[4/5]"
+            parallax={6}
           />
         </button>
 

@@ -48,7 +48,7 @@ body {
   display: none;
 }
 
-@keyframes floatSparkle {
+@keyframes floatHeart {
   0%,
   100% {
     transform: translateY(-10px) scale(0.92);
@@ -100,8 +100,8 @@ body {
   animation: marquee 30s linear infinite;
 }
 
-.animate-sparkle-float {
-  animation: floatSparkle var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
+.animate-heart-float {
+  animation: floatHeart var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
 .animate-confetti-fall {
@@ -112,13 +112,49 @@ body {
   animation: burstOut 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.92;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--hx, 0px)), calc(-50% - 64px)) scale(1);
+  }
+}
+
+.animate-heart-rise {
+  animation: heartRise var(--h-dur, 0.9s) ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-sparkle-float,
+  .animate-heart-float,
   .animate-confetti-fall,
   .animate-burst-out,
   .animate-bounce,
-  .animate-pulse {
+  .animate-pulse,
+  .animate-breathe,
+  .animate-heart-rise {
     animation: none !important;
   }
 }

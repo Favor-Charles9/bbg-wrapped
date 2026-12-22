@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { content } from '../content';
 import { SlideShell } from '../components/SlideShell';
-import { Sparkles } from '../components/Sparkles';
+import { FloatingHearts } from '../components/FloatingHearts';
 import { useReveal } from '../hooks/useReveal';
 
 export function Slide05Anyway() {
@@ -14,7 +14,7 @@ export function Slide05Anyway() {
       titleId="slide-5-title"
       className="bg-cream"
     >
-      <Sparkles count={8} opacityClass="opacity-30" />
+      <FloatingHearts count={8} opacityClass="opacity-30" />
 
       <div
         ref={containerRef}
@@ -45,7 +45,7 @@ export function Slide05Anyway() {
             aria-hidden="true"
             className="h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
           />
-          <p className="font-display italic text-2xl text-gold text-balance">
+          <p className="font-display italic text-2xl text-gold text-balance animate-breathe">
             {content.anyway.emphasis}
           </p>
           <div
