@@ -81,7 +81,7 @@ export function Slide06Us() {
         <p
           id="slide-6-title"
           data-reveal
-          className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft bg-cream/45 px-2 py-1 rounded inline-block"
+          className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft bg-cream/60 px-2 py-1 rounded inline-block"
         >
           {content.us.eyebrow}
         </p>
@@ -89,21 +89,21 @@ export function Slide06Us() {
         <div className="space-y-4 mt-6">
           <p
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink bg-cream/45 px-2.5 py-1.5 rounded-lg text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             {renderFirstLine(content.us.lines[0])}
           </p>
 
           <p
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink bg-cream/45 px-2.5 py-1.5 rounded-lg text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             {content.us.lines[1]}
           </p>
 
           <div
             data-reveal
-            className="font-display text-xl leading-relaxed text-ink bg-cream/45 px-2.5 py-1.5 rounded-lg text-pretty"
+            className="font-display text-xl leading-relaxed text-ink bg-cream/60 px-2.5 py-1.5 rounded-lg text-pretty"
           >
             <span
               aria-hidden="true"
@@ -123,7 +123,7 @@ export function Slide06Us() {
 
         <blockquote
           data-reveal
-          className="mt-8 border-l-2 border-gold pl-4 font-display italic text-lg leading-relaxed text-ink-soft bg-cream/45 p-3 rounded-r-lg text-pretty"
+          className="mt-8 border-l-2 border-gold pl-4 font-display italic text-lg leading-relaxed text-ink-soft bg-cream/60 p-3 rounded-r-lg text-pretty"
         >
           {content.us.tease.quote}
         </blockquote>
