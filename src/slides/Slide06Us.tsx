@@ -120,6 +120,7 @@ export function Slide06Us() {
                 src={img.src}
                 alt={img.alt}
                 aspect="aspect-square"
+                parallax={6}
               />
             </div>
           ))}

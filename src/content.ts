@@ -79,13 +79,6 @@ export const content: Content = {
         alt: 'Placeholder: photo from her first day at the new job',
       },
       {
-        month: 'APRIL',
-        title: 'We met up.',
-        body: "The best detour of the year. I'd do it again in a heartbeat.",
-        image: '/images/up-3.jpg',
-        alt: 'Placeholder: photo from our April meet-up',
-      },
-      {
         month: 'EARLY DECEMBER',
         title: 'Graduation.',
         body: "Cap, gown, and that smile I'd wait a lifetime for.",

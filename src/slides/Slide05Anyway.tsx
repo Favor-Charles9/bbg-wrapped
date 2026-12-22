@@ -45,7 +45,7 @@ export function Slide05Anyway() {
             aria-hidden="true"
             className="h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
           />
-          <p className="font-display italic text-2xl text-gold text-balance">
+          <p className="font-display italic text-2xl text-gold text-balance animate-breathe">
             {content.anyway.emphasis}
           </p>
           <div

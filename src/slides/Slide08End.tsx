@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { content } from '../content';
 import { SlideShell } from '../components/SlideShell';
 import { HeartConfetti } from '../components/HeartConfetti';
+import { HeartTrail } from '../components/HeartTrail';
 import { useReveal } from '../hooks/useReveal';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -12,6 +13,7 @@ interface Slide08EndProps {
 
 export function Slide08End({ onRestart }: Slide08EndProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
 
   const [burstId, setBurstId] = useState(0);
@@ -81,6 +83,8 @@ export function Slide08End({ onRestart }: Slide08EndProps) {
       id="slide-8"
       titleId="slide-8-title"
       className="bg-cream"
+      sectionRef={sectionRef}
+      overlay={<HeartTrail containerRef={sectionRef} />}
     >
       <HeartConfetti burstId={burstId} />
 
